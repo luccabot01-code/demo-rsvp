@@ -17,6 +17,7 @@ import { useTheme } from "next-themes"
 
 interface RSVPPageClientProps {
   event: Event
+  isDemo?: boolean
 }
 
 const containerVariants = {
@@ -71,7 +72,7 @@ const DetailItem = memo(function DetailItem({
   )
 })
 
-export function RSVPPageClient({ event }: RSVPPageClientProps) {
+export function RSVPPageClient({ event, isDemo = false }: RSVPPageClientProps) {
   const [isRsvpModalOpen, setIsRsvpModalOpen] = useState(false)
   const [showFullDetails, setShowFullDetails] = useState(false)
   const [mounted, setMounted] = useState(false)
@@ -415,7 +416,7 @@ export function RSVPPageClient({ event }: RSVPPageClientProps) {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.4, delay: 0.4 }}
                 >
-                  <RSVPForm event={event} onSuccess={handleModalSuccess} />
+                  <RSVPForm event={event} onSuccess={handleModalSuccess} isDemo={isDemo} />
                 </motion.div>
               </DialogContent>
             </Dialog>

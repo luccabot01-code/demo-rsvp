@@ -9,9 +9,11 @@ interface QRCodeGeneratorProps {
   url: string
   title?: string
   compact?: boolean
+  isDemo?: boolean
+  onDemoAction?: () => void
 }
 
-export function QRCodeGenerator({ url, title = "QR Code", compact = false }: QRCodeGeneratorProps) {
+export function QRCodeGenerator({ url, title = "QR Code", compact = false, isDemo = false, onDemoAction }: QRCodeGeneratorProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [qrGenerated, setQrGenerated] = useState(false)
 
@@ -46,6 +48,11 @@ export function QRCodeGenerator({ url, title = "QR Code", compact = false }: QRC
   }, [url, compact])
 
   const handleDownloadJPG = () => {
+    if (isDemo && onDemoAction) {
+      onDemoAction()
+      return
+    }
+    
     if (!canvasRef.current) return
 
     const canvas = canvasRef.current
@@ -56,6 +63,11 @@ export function QRCodeGenerator({ url, title = "QR Code", compact = false }: QRC
   }
 
   const handleDownloadSVG = () => {
+    if (isDemo && onDemoAction) {
+      onDemoAction()
+      return
+    }
+    
     if (!canvasRef.current) return
 
     const canvas = canvasRef.current

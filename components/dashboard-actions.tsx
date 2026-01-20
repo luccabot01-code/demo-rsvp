@@ -236,7 +236,7 @@ export function DashboardActions({ event, rsvps, isDemo, onDemoAction }: Dashboa
             transition={{ duration: 0.4, delay: 0.4, ease: "easeOut" }}
           >
             <div className="flex justify-center">
-              <QRCodeGenerator url={inviteUrl} title={event.title} compact />
+              <QRCodeGenerator url={inviteUrl} title={event.title} compact isDemo={isDemo} onDemoAction={onDemoAction} />
             </div>
           </motion.div>
         </DialogContent>
